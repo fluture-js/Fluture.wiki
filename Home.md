@@ -1,0 +1,1 @@
+Welcome to the Fluture wiki! Choose one of the pages on the right.
