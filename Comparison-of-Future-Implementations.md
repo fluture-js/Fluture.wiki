@@ -1,33 +1,36 @@
-## Table of contents
+## Overview
 
-Feature                                  | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3]
-------------------------------------|--------------------|--------------------|-------------------
-[High performance](#performance)    | :white_check_mark: | :white_check_mark: | :x:
-[Parallel Apply](#parallel-apply)   | :white_check_mark: | :x:                | :white_check_mark: 
-[Finally handler](#finally-handler) | :x:                | :white_check_mark: | :x: 
-[Nice errors](#nice-errors)         | :white_check_mark: | :x:                | :x: 
-[Async utilities](#async-utilities) | :white_check_mark: | :white_check_mark: <sup>separate</sup> | :x:
-[Throw safety](#throw-safety)       | :x:                | :x:                | :white_check_mark: 
-
+Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [LazyEither][7]
+----------------------------------------|--------------------|--------------------|--------------------|-----------------
+[High performance](#performance)        | :white_check_mark: | :white_check_mark: | :x:                | :x:
+[Parallel Apply](#parallel-apply)       | :white_check_mark: | :x:                | :white_check_mark: | :white_check_mark:
+[Cleanup handler](#cleanup-handler)     | :x:                | :white_check_mark: | :x:                | :x:
+[Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:
+[Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: <sup>separate</sup> | :x: | :x:
+[Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :x:
+[Elegant Pipelines](#elegant-pipelines) | :white_check_mark: | :x:                | :x:                | :white_check_mark:
 ## Performance
 
-The results from [this benchmark](https://github.com/Avaq/Fluture/blob/develop/bench/all.js) show a significant difference between the performance of Fluture and data.task against Ramda Fantasy:
+The results from [this benchmark](https://github.com/Avaq/Fluture/blob/develop/bench/all.js) show a significant difference between the performance of Fluture and data.task against Ramda Fantasy and LazyEither:
 
 ```txt
-Fluture x 1,437,375 ops/sec ±0.45% (93 runs sampled)
-data.task x 1,384,545 ops/sec ±0.82% (90 runs sampled)
-Ramda Fantasy x 365,648 ops/sec ±0.64% (89 runs sampled)
+Fluture x 1,538,076 ops/sec ±0.23% (94 runs sampled)
+data.task x 1,406,959 ops/sec ±0.65% (91 runs sampled)
+Ramda Fantasy x 356,013 ops/sec ±0.55% (93 runs sampled)
+LazyEither x 258,734 ops/sec ±0.63% (94 runs sampled)
 ```
 
-## Parallel apply
+## Features
 
-This is a subtle difference between the implementations of `.ap()` across the different libraries. Both Ramda Fantasy and Fluture take advantage of the independent nature of both Future's involved in an apply, by running them in parallel. Data.task, however, implements `ap` in terms of `chain`, forcing the two to run in sequence. This has as a consequence that abstractions like [`R.commute`][5] don't work as expected when used with data.task. A [pull request][6] to resolve this issue is pending (at the time of writing).
+### Parallel apply
 
-## Finally handler
+This is a subtle difference between the implementations of `.ap()` across the different libraries. Most implementations take advantage of the independent nature of both Future's involved in an apply, by running them in parallel. Data.task, however, implements `ap` in terms of `chain`, forcing the two to run in sequence. This has as a consequence that abstractions like [`R.commute`][5] don't work as expected when used with data.task. A [pull request][6] to resolve this issue is pending (at the time of writing).
+
+### Cleanup handler
 
 Data.task can be constructed with an extra parameter, which expects a function. The function is passed down the chain and exposed as `cleanup` on the Task instances.
 
-## Nice errors
+### Nice errors
 
 Neither data.task nor Ramda Fantasy perform any kind of type-checking on arguments passed. This often leads to very difficult to understand error messages. Fluture was created to lift that pain:
 
@@ -53,17 +56,23 @@ TypeError: Future#chain expects the function its given to return a Future
     at Object.Future$fork [as fork] (fluture/fluture.js:220:10)
 ```
 
-## Async utilities
+### Async utilities
 
 Ramda Fantasy only has Future.cache(). Data.task can be installed with [control.async][4] to gain async control utilities. Fluture comes bundled with async control utilities.
 
-## Throw safety
+### Throw safety
 
 Ramda Fantasy prevents thrown errors from ever breaking out. When an error is thrown within one of the functions called by Ramda Fantasy, it ends up in the rejection branch of the Future.
 
+### Elegant pipelines
+
+[LazyEither][7] is a Future with a single branch (no rejection branch) which must contain an `Either`. This allows it's `fork` method (called `value`) to only be passed a single continuation for more elegant pipelines.
+
+The same effect can be achieved in [Fluture][1] by forking the Future by means of `.fold(Left, Right).value(continuation)`.
 [1]:  https://github.com/Avaq/Fluture
 [2]:  https://github.com/folktale/data.task
 [3]:  https://github.com/ramda/ramda-fantasy
 [4]:  https://github.com/folktale/control.async
 [5]:  http://ramdajs.com/docs/#commute
 [6]:  https://github.com/folktale/data.task/pull/32
+[7]:  https://github.com/Risto-Stevcev/lazy-either
