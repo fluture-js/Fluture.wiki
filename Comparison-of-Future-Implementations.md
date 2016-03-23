@@ -2,23 +2,13 @@
 
 Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [LazyEither][7]
 ----------------------------------------|--------------------|--------------------|--------------------|-----------------
-[High performance](#performance)        | :white_check_mark: | :white_check_mark: | :x:                | :x:
 [Parallel Apply](#parallel-apply)       | :white_check_mark: | :x:                | :white_check_mark: | :white_check_mark:
 [Cleanup handler](#cleanup-handler)     | :x:                | :white_check_mark: | :x:                | :x:
 [Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:
 [Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: <sup>separate</sup> | :x: | :x:
 [Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :x:
 [Elegant Pipelines](#elegant-pipelines) | :white_check_mark: | :x:                | :x:                | :white_check_mark:
-## Performance
-
-The results from [this benchmark](https://github.com/Avaq/Fluture/blob/develop/bench/all.js) show a significant difference between the performance of Fluture and data.task against Ramda Fantasy and LazyEither:
-
-```txt
-Fluture x 1,538,076 ops/sec ±0.23% (94 runs sampled)
-data.task x 1,406,959 ops/sec ±0.65% (91 runs sampled)
-Ramda Fantasy x 356,013 ops/sec ±0.55% (93 runs sampled)
-LazyEither x 258,734 ops/sec ±0.63% (94 runs sampled)
-```
+[High performance](#performance)        | :white_check_mark: | :white_check_mark: | :x:                | :x:
 
 ## Features
 
@@ -69,6 +59,18 @@ Ramda Fantasy prevents thrown errors from ever breaking out. When an error is th
 [LazyEither][7] is a Future with a single branch (no rejection branch) which must contain an `Either`. This allows it's `fork` method (called `value`) to only be passed a single continuation for more elegant pipelines.
 
 The same effect can be achieved in [Fluture][1] by forking the Future by means of `.fold(Left, Right).value(continuation)`.
+
+## Performance
+
+The results from [this benchmark](https://github.com/Avaq/Fluture/blob/develop/bench/all.js) show a significant difference between the performance of Fluture and data.task against Ramda Fantasy and LazyEither:
+
+```txt
+Fluture x 1,538,076 ops/sec ±0.23% (94 runs sampled)
+data.task x 1,406,959 ops/sec ±0.65% (91 runs sampled)
+Ramda Fantasy x 356,013 ops/sec ±0.55% (93 runs sampled)
+LazyEither x 258,734 ops/sec ±0.63% (94 runs sampled)
+```
+
 [1]:  https://github.com/Avaq/Fluture
 [2]:  https://github.com/folktale/data.task
 [3]:  https://github.com/ramda/ramda-fantasy
