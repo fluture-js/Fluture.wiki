@@ -3,9 +3,10 @@
 Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [LazyEither][7]
 ----------------------------------------|--------------------|--------------------|--------------------|-----------------
 [Parallel Apply](#parallel-apply)       | :white_check_mark: | :x:                | :white_check_mark: | :white_check_mark:
-[Cleanup handler](#cleanup-handler)     | :x:                | :white_check_mark: | :x:                | :x:
+[Resource disposal](#resource-disposal) | :white_check_mark: | :white_check_mark: | :x:                | :x:
+[Cancellation](#cancellation)           | :white_check_mark: | :x:                | :x:                | :x:
 [Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:
-[Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: <sup>separate</sup> | :x: | :x:
+[Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x: | :x:
 [Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :x:
 [Elegant Pipelines](#elegant-pipelines) | :white_check_mark: | :x:                | :x:                | :white_check_mark:
 [High performance](#performance)        | :white_check_mark: | :white_check_mark: | :x:                | :x:
@@ -16,9 +17,15 @@ Feature                                 | [Fluture][1]       | [data.task][2]   
 
 This is a subtle difference between the implementations of `.ap()` across the different libraries. Most implementations take advantage of the independent nature of both Future's involved in an apply, by running them in parallel. Data.task, however, implements `ap` in terms of `chain`, forcing the two to run in sequence. This has as a consequence that abstractions like [`R.commute`][5] don't work as expected when used with data.task. A [pull request][6] to resolve this issue is pending (at the time of writing).
 
-### Cleanup handler
+### Resource disposal
 
 Data.task can be constructed with an extra parameter, which expects a function. The function is passed down the chain and exposed as `cleanup` on the Task instances.
+
+Fluture has [automatic resource disposal](https://github.com/Avaq/Fluture#automatic-resource-disposal).
+
+### Cancellation
+
+Fluture allows its resource disposal feature to be used for [manual cancellation](https://github.com/Avaq/Fluture#manual-resource-disposal-and-cancellation).
 
 ### Nice errors
 
@@ -65,10 +72,10 @@ The same effect can be achieved in [Fluture][1] by forking the Future by means o
 The results from [this benchmark](https://github.com/Avaq/Fluture/blob/develop/bench/all.js) show a significant difference between the performance of Fluture and data.task against Ramda Fantasy and LazyEither:
 
 ```txt
-Fluture x 1,538,076 ops/sec ±0.23% (94 runs sampled)
-data.task x 1,406,959 ops/sec ±0.65% (91 runs sampled)
-Ramda Fantasy x 356,013 ops/sec ±0.55% (93 runs sampled)
-LazyEither x 258,734 ops/sec ±0.63% (94 runs sampled)
+Fluture x 1,109,743 ops/sec ±1.21% (83 runs sampled)
+data.task x 1,263,821 ops/sec ±1.50% (88 runs sampled)
+Ramda Fantasy x 328,572 ops/sec ±1.08% (91 runs sampled)
+LazyEither x 240,677 ops/sec ±1.13% (90 runs sampled)
 ```
 
 [1]:  https://github.com/Avaq/Fluture
