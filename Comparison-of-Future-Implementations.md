@@ -3,8 +3,8 @@
 Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [LazyEither][7]
 ----------------------------------------|--------------------|--------------------|--------------------|-----------------
 [Parallel Apply](#parallel-apply)       | :white_check_mark: | :x:                | :white_check_mark: | :white_check_mark:
-[Resource disposal](#resource-disposal) | :white_check_mark: <sup>beta</sup> | :white_check_mark: | :x:                | :x:
-[Cancellation](#cancellation)           | :white_check_mark: <sup>beta</sup> | :x: <sup>upcoming</sup>               | :x:                | :x:
+[Resource disposal](#resource-disposal) | :x: <sup>beta</sup> | :white_check_mark: | :x:                | :x:
+[Cancellation](#cancellation)           | :x: <sup>beta</sup> | :x: <sup>upcoming</sup> | :x:                | :x:
 [Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:
 [Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x: | :x:
 [Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :x:
@@ -21,11 +21,11 @@ This is a subtle difference between the implementations of `.ap()` across the di
 
 Data.task can be constructed with an extra parameter, which expects a function. The function is passed down the chain and exposed as `cleanup` on the Task instances.
 
-Fluture has [automatic resource disposal](https://github.com/Avaq/Fluture#automatic-resource-disposal).
+Fluture has [automatic resource disposal](https://github.com/Avaq/Fluture/tree/cancellation#automatic-resource-disposal).
 
 ### Cancellation
 
-Fluture allows its resource disposal feature to be used for [manual cancellation](https://github.com/Avaq/Fluture#manual-resource-disposal-and-cancellation).
+Fluture is expirimenting with allowing its resource disposal feature to be used for [manual cancellation](https://github.com/Avaq/Fluture/tree/cancellation#manual-resource-disposal-and-cancellation).
 
 ### Nice errors
 
