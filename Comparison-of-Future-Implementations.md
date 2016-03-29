@@ -4,7 +4,7 @@ Feature                                 | [Fluture][1]       | [data.task][2]   
 ----------------------------------------|--------------------|--------------------|--------------------|-----------------
 [Parallel Apply](#parallel-apply)       | :white_check_mark: | :x:                | :white_check_mark: | :white_check_mark:
 [Resource disposal](#resource-disposal) | :white_check_mark: <sup>beta</sup> | :white_check_mark: | :x:                | :x:
-[Cancellation](#cancellation)           | :white_check_mark: <sup>beta</sup> | :x:                | :x:                | :x:
+[Cancellation](#cancellation)           | :white_check_mark: <sup>beta</sup> | :x: <sup>upcoming</sup>               | :x:                | :x:
 [Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:
 [Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x: | :x:
 [Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :x:
