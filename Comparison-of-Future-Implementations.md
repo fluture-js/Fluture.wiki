@@ -21,7 +21,7 @@ This is a subtle difference between the implementations of `.ap()` across the di
 
 Data.task can be constructed with an extra parameter, which expects a function. The function is passed down the chain and exposed as `cleanup` on the Task instances.
 
-Fluture has [automatic resource disposal](https://github.com/Avaq/Fluture/tree/cancellation#automatic-resource-disposal).
+Fluture has [automatic resource disposal](https://github.com/Avaq/Fluture/tree/cancellation#automatic-resource-disposal) in beta.
 
 ### Cancellation
 
