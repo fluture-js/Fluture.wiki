@@ -2,7 +2,6 @@
 
 Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [LazyEither][7]
 ----------------------------------------|--------------------|--------------------|--------------------|-----------------
-[Parallel Apply](#parallel-apply)       | :white_check_mark: | :x:                | :white_check_mark: | :white_check_mark:
 [Resource disposal](#resource-disposal) | :x: <sup>beta</sup> | :white_check_mark: | :x:                | :x:
 [Cancellation](#cancellation)           | :x: <sup>beta</sup> | :x: <sup>upcoming</sup> | :x:                | :x:
 [Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:
@@ -12,10 +11,6 @@ Feature                                 | [Fluture][1]       | [data.task][2]   
 [High performance](#performance)        | :white_check_mark: | :white_check_mark: | :x:                | :x:
 
 ## Features
-
-### Parallel apply
-
-This is a subtle difference between the implementations of `.ap()` across the different libraries. Most implementations take advantage of the independent nature of both Future's involved in an apply, by running them in parallel. Data.task, however, implements `ap` in terms of `chain`, forcing the two to run in sequence. This has as a consequence that abstractions like [`R.commute`][5] don't work as expected when used with data.task. A [pull request][6] to resolve this issue is pending (at the time of writing).
 
 ### Resource disposal
 
