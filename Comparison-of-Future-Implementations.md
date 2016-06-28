@@ -16,11 +16,9 @@ Feature                                 | [Fluture][1]       | [data.task][2]   
 
 Data.task can be constructed with an extra parameter, which expects a function. The function is passed down the chain and exposed as `cleanup` on the Task instances. Fluture has [`hook(acquire, cleanup, consume)`](https://github.com/Avaq/Fluture#hook) for managing resources.
 
-Fluture has [automatic resource disposal](https://github.com/Avaq/Fluture/tree/cancellation#automatic-resource-disposal) in beta.
-
 ### Cancellation
 
-Fluture is expirimenting with allowing its resource disposal feature to be used for [manual cancellation](https://github.com/Avaq/Fluture/tree/cancellation#manual-resource-disposal-and-cancellation).
+Fluture is expirimenting with [cancellation](https://github.com/Avaq/Fluture/tree/cancellation#manual-resource-disposal-and-cancellation). Data.Task is being reworked from the ground up to include cancellation. More information in this issue comment: https://github.com/folktale/data.task/issues/35#issuecomment-220660291
 
 ### Nice errors
 
