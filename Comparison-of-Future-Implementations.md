@@ -63,7 +63,7 @@ data.task x 1,397,057 ops/sec ±0.80% (91 runs sampled)
 Ramda Fantasy x 354,438 ops/sec ±0.67% (87 runs sampled)
 ```
 
-Note that these results will vary significantly between systems and even execution context. They should be taken with a grain of salt.
+Note that these results will vary significantly between systems and even execution context. They should be taken with a grain of salt. Though in my experience, Fluture comes out fastest however I test it (which was one of the goals for Fluture).
 
 [1]:  https://github.com/Avaq/Fluture
 [2]:  https://github.com/folktale/data.task
