@@ -2,7 +2,7 @@
 
 Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [LazyEither][7]
 ----------------------------------------|--------------------|--------------------|--------------------|-----------------
-[Resource disposal](#resource-disposal) | :x: <sup>beta</sup> | :white_check_mark: | :x:                | :x:
+[Resource disposal](#resource-disposal) | :white_check_mark: | :white_check_mark: | :x:                | :x:
 [Cancellation](#cancellation)           | :x: <sup>beta</sup> | :x: <sup>upcoming</sup> | :x:                | :x:
 [Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:
 [Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x: | :x:
@@ -14,7 +14,7 @@ Feature                                 | [Fluture][1]       | [data.task][2]   
 
 ### Resource disposal
 
-Data.task can be constructed with an extra parameter, which expects a function. The function is passed down the chain and exposed as `cleanup` on the Task instances.
+Data.task can be constructed with an extra parameter, which expects a function. The function is passed down the chain and exposed as `cleanup` on the Task instances. Fluture has [`hook(acquire, cleanup, consume)`](https://github.com/Avaq/Fluture#hook) for managing resources.
 
 Fluture has [automatic resource disposal](https://github.com/Avaq/Fluture/tree/cancellation#automatic-resource-disposal) in beta.
 
