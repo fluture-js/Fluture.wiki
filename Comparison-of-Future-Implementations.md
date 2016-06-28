@@ -1,14 +1,13 @@
 ## Overview
 
-Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [LazyEither][7]
-----------------------------------------|--------------------|--------------------|--------------------|-----------------
-[Resource disposal](#resource-disposal) | :white_check_mark: | :white_check_mark: | :x:                | :x:
-[Cancellation](#cancellation)           | :x: <sup>beta</sup> | :x: <sup>upcoming</sup> | :x:                | :x:
-[Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:
-[Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x: | :x:
-[Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :x:
-[Elegant Pipelines](#elegant-pipelines) | :white_check_mark: | :x:                | :x:                | :white_check_mark:
-[High performance](#performance)        | :white_check_mark: | :white_check_mark: | :x:                | :x:
+Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] 
+----------------------------------------|--------------------|--------------------|--------------------
+[Resource disposal](#resource-disposal) | :white_check_mark: | :white_check_mark: | :x:                
+[Cancellation](#cancellation)           | :x: :soon:         | :x: :soon:         | :x:                
+[Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                
+[Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x:                
+[Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: 
+[High performance](#performance)        | :white_check_mark: | :white_check_mark: | :x:                
 
 ## Features
 
@@ -54,22 +53,17 @@ Ramda Fantasy only has Future.cache(). Data.task can be installed with [control.
 
 Ramda Fantasy prevents thrown errors from ever breaking out. When an error is thrown within one of the functions called by Ramda Fantasy, it ends up in the rejection branch of the Future.
 
-### Elegant pipelines
-
-[LazyEither][7] is a Future with a single branch (no rejection branch) which must contain an `Either`. This allows it's `fork` method (called `value`) to only be passed a single continuation for more elegant pipelines.
-
-The same effect can be achieved in [Fluture][1] by forking the Future by means of `.fold(Left, Right).value(continuation)`.
-
 ## Performance
 
-The results from [this benchmark](https://github.com/Avaq/Fluture/blob/develop/bench/all.js) show a significant difference between the performance of Fluture and data.task against Ramda Fantasy and LazyEither:
+The results from [this benchmark](https://github.com/Avaq/Fluture/blob/master/bench/all.js) show a big difference between the performance of Fluture and data.task against Ramda Fantasy:
 
 ```txt
 Fluture x 1,503,508 ops/sec ±1.18% (91 runs sampled)
 data.task x 1,397,057 ops/sec ±0.80% (91 runs sampled)
 Ramda Fantasy x 354,438 ops/sec ±0.67% (87 runs sampled)
-LazyEither x 258,136 ops/sec ±0.70% (93 runs sampled)
 ```
+
+Note that these results will vary significantly between systems and even execution context. They should be taken with a grain of salt.
 
 [1]:  https://github.com/Avaq/Fluture
 [2]:  https://github.com/folktale/data.task
@@ -77,4 +71,3 @@ LazyEither x 258,136 ops/sec ±0.70% (93 runs sampled)
 [4]:  https://github.com/folktale/control.async
 [5]:  http://ramdajs.com/docs/#commute
 [6]:  https://github.com/folktale/data.task/pull/32
-[7]:  https://github.com/Risto-Stevcev/lazy-either
