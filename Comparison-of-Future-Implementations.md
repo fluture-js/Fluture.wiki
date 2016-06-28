@@ -53,7 +53,7 @@ Ramda Fantasy only has Future.cache(). Data.task can be installed with [control.
 
 Ramda Fantasy prevents thrown errors from ever breaking out. When an error is thrown within one of the functions called by Ramda Fantasy, it ends up in the rejection branch of the Future.
 
-## Performance
+### Performance
 
 The results from [this benchmark](https://github.com/Avaq/Fluture/blob/master/bench/all.js) show a big difference between the performance of Fluture and data.task against Ramda Fantasy:
 
