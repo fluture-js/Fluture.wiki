@@ -28,9 +28,9 @@ Future((rej, res) => setTimeout(200, res, 'Hello'))
 
 On the surface Futures are just like Promises, but with the different behaviors of the `.then` method extracted into three distinct functions, each with *a single responsibility*:
 
-* [`fork`](https://github.com/Avaq/Fluture#fork): Evaluates the computation using the given continuations. Promise are automatically evaluated (more on that [below](#eagerness-vs-laziness)).
 * [`map`](https://github.com/Avaq/Fluture#map): Transforms the success value inside the Future. This happens in Promise if you return anything that doesn't look like a Promise from `f` in `.then(f)`.
 * [`chain`](https://github.com/Avaq/Fluture#chain): Absorb the state of another Future into the main Future (flat map). This happens in Promise if you return something that looks like a Promise from `f` in `.then(f)`.
+* [`fork`](https://github.com/Avaq/Fluture#fork): Evaluates the computation using the given continuations. Promise are automatically evaluated (more on that [below](#eagerness-vs-laziness)).
 
 This makes code more logical, because the abstraction isn't making decisions for you. It also clarifies developer intent and allows for more descriptive error messages. Plus any utility written for Fantasy Land compatible types (like [Ramda](http://ramdajs.com/)) will also work on Futures.
 
