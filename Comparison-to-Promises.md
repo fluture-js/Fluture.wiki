@@ -4,17 +4,15 @@ As mentioned in [the readme](https://github.com/Avaq/Fluture/blob/master/README.
 
 ## A brief history
 
-Futures can be thought of as the "algebraic" counterpart to Promises. When the Promise/A+ spec was drafted, [an issue was raised](https://github.com/promises-aplus/promises-spec/issues/94) make Promises conform to the "monadic interface": A collection of container-related behaviours defined by the mathematical field of category theory. The people behind the Promise specification wanted nothing of it:
+Futures can be thought of as the "algebraic" counterpart to Promises. When the Promise/A+ spec was drafted, [an issue was raised](https://github.com/promises-aplus/promises-spec/issues/94) to make Promises conform to the "monadic interface": A collection of container-related behaviors defined by the mathematical field of category theory. The people behind the Promise specification wanted nothing of it:
 
 > Yeah this is really not happening. It totally ignores reality in favor of typed-language fantasy land -- [comment](https://github.com/promises-aplus/promises-spec/issues/94#issuecomment-16176966)
 
 This is how the [Fantasy Land algebraic specification](https://github.com/fantasyland/fantasy-land) was born and incidentally, where it got its name. Fantasy Land defines the interface, function signatures, and laws that a structure must conform to in order to be monadic.
 
-Fluture aims to provide a structure with equal capabilities to Promises but with a monadic API. It can therefore be thought of as Promise's more algebraic cousin.
+Fluture provides a structure with equal capabilities to Promises but with a monadic API. It can therefore be thought of as Promise's more algebraic cousin.
 
 ## Practical differences
-
-Let's explore the differences that result from having an algebraic API, and how they might affect you in practice.
 
 #### The API
 
@@ -30,7 +28,7 @@ Future((rej, res) => setTimeout(200, res, 'Hello'))
 .fork(console.error, console.log);
 ```
 
-At the surface, Futures are like Promises, but with the different behaviors of the `.then` method extracted into three distinct functions, each with *a single responsibility*:
+On the surface Futures are just like Promises, but with the different behaviors of the `.then` method extracted into three distinct functions, each with *a single responsibility*:
 
 * [`fork`](https://github.com/Avaq/Fluture#fork): Evaluates the computation using the given continuations. Promise are automatically evaluated (more on that [below](#eagerness-vs-laziness)).
 * [`map`](https://github.com/Avaq/Fluture#map): Transforms the success value inside the Future. This happens in Promise if you return anything that doesn't look like a Promise from `f` in `.then(f)`.
@@ -48,14 +46,14 @@ Promises are *eager* by design. When a new Promise is constructed its computatio
 
 * The computation runs immediately, before callbacks are available, so the resulting value has to be kept somewhere, making Promises inherently stateful.
 * Any side-effects will run, even if continuations are never provided. This means Promises cannot be used to control side-effects.
-* Errors might occur as a result of the evaluation, but there is no way to know whether they will be handled.
+* Errors might occur as a result of the evaluation, but Promises have no way to know whether they will be handled.
 * Promises do a bunch of work in their constructors that Futures don't have to do because of this eager nature. There are performance costs associated with running operations that you don't necessarily need to run ;)
 
 #### Statefulness (caching)
 
 As mentioned above, Promises have to be stateful. This means that once it resolves to value or an error, it will stay in this new state. In other words; reevaluation becomes impossible. Every time you call `.then`, the value is loaded from a cache.
 
-Futures on the other hand are completely stateless by default. Every time you `.fork` them, they reevaluate their computation. In most cases, you won't notice this difference. Promises and Futures are generally only forked once, allowing Futures to benefit from the performance gains of not having to cache. If you want caching, it's quite easy to create a utility that does this for you. One such utility is [`Future.cache()`](https://github.com/Avaq/Fluture#cache).
+Futures on the other hand are completely stateless by default. Every time you `.fork` them, they reevaluate their computation. In most cases, you won't notice this difference. Promises and Futures are generally only forked once, allowing Futures to benefit from the performance gains of not having to keep track of state. If you want caching, it's quite easy to create a utility that does this for you. One such utility is [`Future.cache()`](https://github.com/Avaq/Fluture#cache).
 
 #### Error handling
 
