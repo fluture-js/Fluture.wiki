@@ -1,5 +1,3 @@
-# Comparison to Promises
-
 As mentioned in [the readme](https://github.com/Avaq/Fluture/blob/master/README.md), Futures are conceptually very similar to Promises. This wiki page aims to document the differences between the two control structures.
 
 ## A brief history
