@@ -12,8 +12,6 @@ Fluture provides a structure with equal capabilities to Promises but with a mona
 
 ## Practical differences
 
-#### The API
-
 ```js
 new Promise((res) => setTimeout(200, res, 'Hello'))
 .then(x => `${x} world!`)
@@ -33,6 +31,8 @@ On the surface Futures are just like Promises, but with the different behaviors 
 * [`fork`](https://github.com/Avaq/Fluture#fork): Evaluates the computation using the given continuations. Promise are automatically evaluated (more on that [below](#eagerness-vs-laziness)).
 
 This makes code more logical, because the abstraction isn't making decisions for you. It also clarifies developer intent and allows for more descriptive error messages. Plus any utility written for Fantasy Land compatible types (like [Ramda](http://ramdajs.com/)) will also work on Futures.
+
+## In-depth
 
 #### Performance
 
