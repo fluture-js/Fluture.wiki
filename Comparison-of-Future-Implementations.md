@@ -51,7 +51,7 @@ Ramda Fantasy only has Future.cache(). Data.task can be installed with [control.
 
 ### Throw safety
 
-Ramda Fantasy prevents thrown errors from ever breaking out. When an error is thrown within one of the functions called by Ramda Fantasy, it ends up in the rejection branch of the Future.
+Ramda Fantasy prevents thrown errors from ever breaking out. When an error is thrown within one of the functions called by Ramda Fantasy, it ends up in the rejection branch of the Future. This is arguably not a good thing, as documented by [this section on error handling](https://github.com/Avaq/Fluture/wiki/Comparison-to-Promises#error-handling).
 
 ### Performance
 
