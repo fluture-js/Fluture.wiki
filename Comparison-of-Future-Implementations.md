@@ -17,7 +17,7 @@ Data.task can be constructed with an extra parameter, which expects a function. 
 
 ### Cancellation
 
-Fluture is expirimenting with [cancellation](https://github.com/Avaq/Fluture/tree/cancellation#manual-resource-disposal-and-cancellation). Data.Task is being reworked from the ground up to include cancellation. More information in this issue comment: https://github.com/folktale/data.task/issues/35#issuecomment-220660291.
+Fluture has cancellation in its current beta release. Data.Task is being reworked from the ground up to include cancellation. More information in this issue comment: https://github.com/folktale/data.task/issues/35#issuecomment-220660291.
 FunTask has been created to include cancellation from the beginning.
 
 ### Nice errors
