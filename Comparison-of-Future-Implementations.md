@@ -3,7 +3,7 @@
 Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [Fun-Task][7] 
 ----------------------------------------|--------------------|--------------------|--------------------|--------------------
 [Resource disposal](#resource-disposal) | :white_check_mark: | :white_check_mark: | :x:                | :x:                
-[Cancellation](#cancellation)           | :x: :soon:         | :x: :soon:         | :x:                | :white_check_mark:                
+[Cancellation](#cancellation)           | :white_check_mark: | :x: :soon:         | :x:                | :white_check_mark:                
 [Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:                
 [Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x:                | :white_check_mark:                
 [Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :white_check_mark: 
@@ -17,8 +17,7 @@ Data.task can be constructed with an extra parameter, which expects a function. 
 
 ### Cancellation
 
-Fluture has cancellation in its current beta release. Data.Task is being reworked from the ground up to include cancellation. More information in this issue comment: https://github.com/folktale/data.task/issues/35#issuecomment-220660291.
-FunTask has been created to include cancellation from the beginning.
+FunTask and Fluture contain a mechanism for cancelling an unsettled computation. Data.Task is being reworked from the ground up to include cancellation. More information in this issue comment: https://github.com/folktale/data.task/issues/35#issuecomment-220660291.
 
 ### Nice errors
 
