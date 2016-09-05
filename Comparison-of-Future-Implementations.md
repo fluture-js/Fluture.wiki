@@ -3,7 +3,7 @@
 Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [Fun-Task][7] 
 ----------------------------------------|--------------------|--------------------|--------------------|--------------------
 [Resource disposal](#resource-disposal) | :white_check_mark: | :white_check_mark: | :x:                | :x:                
-[Cancellation](#cancellation)           | :white_check_mark: | :x: :soon:         | :x:                | :white_check_mark:                
+[Cancellation](#cancellation)           | :white_check_mark: | :soon:             | :x:                | :white_check_mark:                
 [Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:                
 [Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x:                | :white_check_mark:                
 [Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :white_check_mark: 
