@@ -1,13 +1,27 @@
 ## Overview
 
-Feature                                 | [Fluture][1]       | [data.task][2]     | [Ramda Fantasy][3] | [Fun-Task][7] 
-----------------------------------------|--------------------|--------------------|--------------------|--------------------
-[Resource disposal](#resource-disposal) | :white_check_mark: | :white_check_mark: | :x:                | :x:                
-[Cancellation](#cancellation)           | :white_check_mark: | :soon:             | :x:                | :white_check_mark:                
-[Nice errors](#nice-errors)             | :white_check_mark: | :x:                | :x:                | :x:                
-[Async utilities](#async-utilities)     | :white_check_mark: | :white_check_mark: | :x:                | :white_check_mark:                
-[Throw safety](#throw-safety)           | :x:                | :x:                | :white_check_mark: | :white_check_mark: 
-[High performance](#performance)        | :white_check_mark: | :white_check_mark: | :x:                | :x:                
+[Resource disposal]: #resource-disposal
+[Cancellation]: #cancellation
+[Nice errors]: #nice-errors
+[Async utilities]: #async-utilities
+[Exception catching]: #exception-catching
+[High performance]: #performance
+[Continuation guarding]: #continuation-guarding
+
+[Fluture]: https://github.com/Avaq/Fluture
+[data.task]: https://github.com/folktale/data.task
+[Ramda Fantasy]: https://github.com/ramda/ramda-fantasy
+[Fun-Task]: https://github.com/rpominov/fun-task
+
+Feature                   | [Fluture][]        | [data.task][]      | [Ramda Fantasy][]  | [Fun-Task][] 
+--------------------------|--------------------|--------------------|--------------------|--------------------
+[Resource disposal][]     | :white_check_mark: | :white_check_mark: | :x:                | :x:                
+[Cancellation][]          | :white_check_mark: | :soon:             | :x:                | :white_check_mark:                
+[Nice errors][]           | :white_check_mark: | :x:                | :x:                | :x:                
+[Async utilities][]       | :white_check_mark: | :white_check_mark: | :x:                | :white_check_mark:                
+[Exception catching][]    | :x:                | :x:                | :white_check_mark: | :white_check_mark: 
+[High performance][]      | :white_check_mark: | :white_check_mark: | :x:                | :x:                
+[Continuation guarding][] | :white_check_mark: | :x:                | :x:                | :white_check_mark:
 
 ## Features
 
@@ -53,7 +67,7 @@ TypeError: Future#chain expects the function its given to return a Future
 
 Ramda Fantasy only has Future.cache(). Data.task can be installed with [control.async][4] to gain async control utilities. Fluture comes bundled with async control utilities.
 
-### Throw safety
+### Exception catching
 
 Ramda Fantasy prevents thrown errors from ever breaking out. When an error is thrown within one of the functions called by Ramda Fantasy, it ends up in the rejection branch of the Future. This is arguably not a good thing, as documented by [this section on error handling](https://github.com/Avaq/Fluture/wiki/Comparison-to-Promises#error-handling). FunTask can catch thrown errors for you, and separates them to a third branch.
 
@@ -61,10 +75,10 @@ Ramda Fantasy prevents thrown errors from ever breaking out. When an error is th
 
 Fluture and Data.Task have significantly better performance than other similar libraries.
 
-[1]:  https://github.com/Avaq/Fluture
-[2]:  https://github.com/folktale/data.task
-[3]:  https://github.com/ramda/ramda-fantasy
+### Continuation Guarding
+
+Fluture and Fun-Task ensure that a continuation can only be called once. Calling `reject` or `resolve` after the first call has no effect.
+
 [4]:  https://github.com/folktale/control.async
 [5]:  http://ramdajs.com/docs/#commute
 [6]:  https://github.com/folktale/data.task/pull/32
-[7]:  https://github.com/rpominov/fun-task
