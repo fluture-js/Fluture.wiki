@@ -9,14 +9,14 @@
 [Continuation guarding]: #continuation-guarding
 
 [Fluture]: https://github.com/Avaq/Fluture
-[data.task]: https://github.com/folktale/data.task
+[data.task]: https://github.com/folktale/folktale
 [Ramda Fantasy]: https://github.com/ramda/ramda-fantasy
 [Fun-Task]: https://github.com/rpominov/fun-task
 
 Feature                   | [Fluture][]        | [data.task][]      | [Ramda Fantasy][]  | [Fun-Task][] 
 --------------------------|--------------------|--------------------|--------------------|--------------------
 [Resource disposal][]     | :white_check_mark: | :white_check_mark: | :x:                | :x:                
-[Cancellation][]          | :white_check_mark: | :soon:             | :x:                | :white_check_mark:                
+[Cancellation][]          | :white_check_mark: | :white_check_mark: | :x:                | :white_check_mark:                
 [Nice errors][]           | :white_check_mark: | :x:                | :x:                | :x:                
 [Async utilities][]       | :white_check_mark: | :white_check_mark: | :x:                | :white_check_mark:                
 [Exception catching][]    | :x:                | :x:                | :white_check_mark: | :white_check_mark: 
@@ -31,7 +31,7 @@ Data.task can be constructed with an extra parameter, which expects a function. 
 
 ### Cancellation
 
-FunTask and Fluture contain a mechanism for cancelling an unsettled computation. Data.Task is being reworked from the ground up to include cancellation. More information in this issue comment: https://github.com/folktale/data.task/issues/35#issuecomment-220660291.
+Allows for cancellation of running computations.
 
 ### Nice errors
 
