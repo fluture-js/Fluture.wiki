@@ -7,6 +7,7 @@
 [Exception catching]: #exception-catching
 [High performance]: #performance
 [Continuation guarding]: #continuation-guarding
+[Stack safety]: #stack-safety
 
 [Fluture]: https://github.com/Avaq/Fluture
 [data.task]: https://github.com/folktale/folktale
@@ -22,6 +23,7 @@ Feature                   | [Fluture][]        | [data.task][]      | [Ramda Fan
 [Exception catching][]    | :x:                | :x:                | :white_check_mark: | :white_check_mark: 
 [High performance][]      | :white_check_mark: | :white_check_mark: | :x:                | :x:                
 [Continuation guarding][] | :white_check_mark: | :x:                | :x:                | :white_check_mark:
+[Stack safety][]          | :white_check_mark: | :x:                | :x:                | :x:
 
 ## Features
 
@@ -78,6 +80,10 @@ Fluture and Data.Task have significantly better performance than other similar l
 ### Continuation Guarding
 
 Fluture and Fun-Task ensure that a continuation can only be called once. Calling `reject` or `resolve` after the first call has no effect.
+
+### Stack safety
+
+Fluture ensures that any transformations, including recursive `chain`, have a constant stack usage. This means that one can `map`, `ap`, `chain`, etc. as much as they'd like over the same structure without causing the `fork` or `cancel` functions to blow the stack.
 
 [4]:  https://github.com/folktale/control.async
 [5]:  http://ramdajs.com/docs/#commute
