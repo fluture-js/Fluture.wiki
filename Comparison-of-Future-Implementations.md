@@ -62,7 +62,7 @@ Future.of('world').chain(thing => `Hello ${thing}!`).value(console.log)
 ```
 
 ```text
-TypeError: Future#chain expects the function its given to return a Future.
+TypeError: Future#chain expects the function it's given to return a Future.
   Actual: "Hello world!" :: String
   From calling: thing => `Hello ${thing}!`
   With: "world"
