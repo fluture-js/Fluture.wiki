@@ -1,90 +1,171 @@
+## [Fluture](https://github.com/fluture-js/Fluture)
+
+I'll first establish a list of things that Fluture does and doesn't do, as a
+basis for my comparison to other libraries. It is my intention to keep this list
+updated with features that other libraries implement, as well as the ones that
+Fluture does. If you notice a discrepancy, feel free to [report it][issue].
+
+You may also be interested to see a more practical comparison. This exists
+in the form of the [async problem][].
+
+**✔** Cancellation - Fluture allows running computations to be canceled. These
+      computations can abort whatever they were doing, clearing the event loop
+      and memory. Fluture automatically cancels computations which are no longer
+      necessary, like the loser of a [`Future.race`][race].      
+
+**✔** Stack safety - Fluture interprets the lazy computation with constant stack
+      usage which means that no matter how big your computation might get it
+      memory, running it will never cause it to blow the stack.
+
+**✔** Continuation guarding - When a computation attempts to settle multiple
+      times, Fluture ignores it automatically. A computation can only ever
+      resolve once.
+
+**✔** Resource management - [`Future.hook`][hook] allows for resources to be
+      safely disposed after use, and it ties in with cancellation to ensure
+      resources are also disposed when the computation is canceled.
+
+**✔** Nice errors - Fluture performs type-checking of almost all user input, in
+      order to ensure that any mistake is quickly discovered through an
+      informative error message:
+      
+      ```js
+      Future.of('world').chain(thing => `Hello ${thing}!`).value(console.log)
+      ```
+      
+      ```text
+      TypeError: Future#chain expects the function its given to return a Future.
+        Actual: "Hello world!" :: String
+        From calling: thing => `Hello ${thing}!`
+        With: "world"
+      ```
+
+**✔** High performance - Despite being lazy, supporting cancellation, and
+      performing type-checking, Fluture's Futures perform twice as good as
+      native Promises (and about half as good as some to the best performing
+      asynchronous libraries, such as [Bluebird][] and [Creed][]).
+
+:x:   Automatic exception catching - Fluture does not provide a way for
+      exceptions to be automatically caught, instead they are allowed to flow
+      into global exception handlers such as Node's
+      `process.on('uncaughtException')`.
+      
+:x:   Automatic caching - Futures will re-run their computation every time they
+      are forked, unless the Future is cached using [`Future.cache`][cache]
+
+[issue]: https://github.com/fluture-js/Fluture/issues/new 
+[hook]: https://github.com/fluture-js/Fluture#hook
+[race]: https://github.com/fluture-js/Fluture#race
+[cache]: https://github.com/fluture-js/Fluture#cache
+[Bluebird]: http://bluebirdjs.com
+[Creed]: https://github.com/briancavalier/creed
+[async problem]: https://github.com/plaid/async-problem
+
 ## Overview
 
-[Resource disposal]: #resource-disposal
-[Cancellation]: #cancellation
-[Nice errors]: #nice-errors
-[Async utilities]: #async-utilities
-[Exception catching]: #exception-catching
-[High performance]: #performance
-[Continuation guarding]: #continuation-guarding
-[Stack safety]: #stack-safety
+Feature                         | [Fluture][] | [Folktale][] | [Ramda Fantasy][] | [FunTask][]
+--------------------------------|-------------|--------------|-------------------|-------------
+Cancellation                    | **✔**       | **✔**        | :x:               | **✔**
+Stack safety                    | **✔**       | :x:          | :x:               | :x:
+Continuation guarding           | **✔**       | **✔**        | :x:               | **✔**
+Resource management             | **✔**       | **✔**        | :x:               | :x:
+Nice errors                     | **✔**       | :x:          | :x:               | :x:
+High performance                | **✔**       | **✔**        | :x:               | :x:
+Automatic exception catching    | :x:         | :x:          | :x:               | **✔**
+Automatic caching               | :x:         | **✔**        | :x:               | :x:
 
-[Fluture]: https://github.com/Avaq/Fluture
-[data.task]: https://github.com/folktale/folktale
-[Ramda Fantasy]: https://github.com/ramda/ramda-fantasy
-[Fun-Task]: https://github.com/rpominov/fun-task
+[Fluture]: #fluture
+[Folktale]: #folktale
+[Ramda Fantasy]: #ramda-fantasy
+[FunTask]: #funtask
 
-Feature                   | [Fluture][]        | [data.task][]      | [Ramda Fantasy][]  | [Fun-Task][] 
---------------------------|--------------------|--------------------|--------------------|--------------------
-[Resource disposal][]     | :white_check_mark: | :white_check_mark: | :x:                | :x:                
-[Cancellation][]          | :white_check_mark: | :white_check_mark: | :x:                | :white_check_mark:                
-[Nice errors][]           | :white_check_mark: | :x:                | :x:                | :x:                
-[Async utilities][]       | :white_check_mark: | :white_check_mark: | :x:                | :white_check_mark:                
-[Exception catching][]    | :x:                | :x:                | :white_check_mark: | :white_check_mark: 
-[High performance][]      | :white_check_mark: | :white_check_mark: | :x:                | :x:                
-[Continuation guarding][] | :white_check_mark: | :x:                | :x:                | :white_check_mark:
-[Stack safety][]          | :white_check_mark: | :x:                | :x:                | :x:
+## [Folktale](https://origamitower.github.io/folktale/en/folktale.data.task.html)
 
-## Features
+**✔** Cancellation - When you `run` a Folktale Task, it gives you back a
+      TaskExecution on which one may call `cancel`, which triggers the
+      cancellation handlers on the original Task to be called.
 
-### Resource disposal
+:x:   Stack safety - Folktale Task and Future both use function composition
+      as the basis for transformations. Every time you transform the structure,
+      its rejection, resolution, and cancellation handlers will have higher
+      stack usage.
 
-Data.task can be constructed with an extra parameter, which expects a function. The function is passed down the chain and exposed as `cleanup` on the Task instances. Fluture has [`hook(acquire, cleanup, consume)`](https://github.com/Avaq/Fluture#hook) for managing resources.
+**✔** Continuation guarding - When a computation attempts to settle multiple
+      times, Folktale throws an Error. This differs from Fluture, which ignores
+      multiple rejections/resolutions. Folktale does guard against it, but moves
+      the responsibility of stopping it from happening to its users. This can be
+      good, because it may lead to a user catching a bug they wouldn't otherwise
+      have noticed. Solving the bug would almost always involve implementing the
+      same pattern though, which Fluture has included by default.
 
-### Cancellation
+**✔** Resource management - Folktale TaskExecution allows for the registration
+      of cleanup handlers. When a Folktale Task is rejected, resolved, or
+      canceled, it runs all the cleanup handlers.
 
-Allows for cancellation of running computations.
+:x:   Nice errors - Folktale Tasks fail with weird error messages if the user
+      makes a mistake:
+      
+      ```js
+      data.task.of('world').chain(thing => `Hello ${thing}!`).run()
+      ```
+      
+      ```text
+      TypeError: transformation(...).run is not a function
+      ```
+      
+      That said, they have plans to move to TypeScript, which should prevent
+      some of these mistakes from ever being made.
 
-### Nice errors
+:x:   Automatic exception catching - Same approach as [Fluture][].
 
-Most libraries don't perform any kind of type-checking on arguments passed. This often leads to very difficult to understand error messages. Fluture is the exception:
+:x:   High performance - Folktale tasks are roughly three times slower than
+      native Promises, and therefore roughly six times slower than [Fluture][].
 
-```txt
-FunTask.of('world').chain(thing => `Hello ${thing}!`).run({success: console.log, failure: console.error})
-TypeError: spawned.run is not a function
-    at fun-task/lib/index.js:702:33
-    at success (fun-task/lib/index.js:682:32)
-    at Of._run (fun-task/lib/index.js:376:7)
+**✔** Automatic caching - When a Folktale task is `run`, the returned
+      TaskExecution automatically caches the result for you, so that multiple
+      conversions to Folktale Future or Promise yield the same result without
+      having to run the computation again.
 
-> DataTask.of('world').chain(thing => `Hello ${thing}!`).fork(console.error, console.log)
-TypeError: f(...).fork is not a function
-    at data.task/lib/task.js:117:19
-    at data.task/lib/task.js:58:12
-    at Task.fork (data.task/lib/task.js:114:12)
+## [Ramda Fantasy](https://github.com/ramda/ramda-fantasy/blob/master/docs/Future.md)
 
-> RamdaFuture.of('world').chain(thing => `Hello ${thing}!`).fork(console.error, console.log)
-[TypeError: f(...).fork is not a function]
+:x:   Cancellation - Ramda Futures cannot be canceled.
 
-> Fluture.of('world').chain(thing => `Hello ${thing}!`).fork(console.error, console.log)
-TypeError: Future#chain expects the function its given to return a Future
-  Actual: "Hello world!"
-  From calling: thing => `Hello ${thing}!`
-  With: "world"
-    at check$chain$f (fluture/fluture.js:103:29)
-    at Future$chain$res (fluture/fluture.js:229:9)
-    at Object.Future$of$fork [as _f] (fluture/fluture.js:214:7)
-```
+:x:   Stack safety - Same approach as [Folktale][].
 
-### Async utilities
+:x:   Continuation guarding - When a Ramda Future is resolved multiple times,
+      its transformations and completion handlers are called multiple times as
+      well, possibly leading to unexpected results.
 
-Ramda Fantasy only has Future.cache(). Data.task can be installed with [control.async][4] to gain async control utilities. Fluture comes bundled with async control utilities.
+:x:   Resource management - Ramda Fantasy provides no mechanisms for resource disposal.
 
-### Exception catching
+:x:   Nice errors - Same approach as [Folktale][].
 
-Ramda Fantasy prevents thrown errors from ever breaking out. When an error is thrown within one of the functions called by Ramda Fantasy, it ends up in the rejection branch of the Future. This is arguably not a good thing, as documented by [this section on error handling](https://github.com/Avaq/Fluture/wiki/Comparison-to-Promises#error-handling). FunTask can catch thrown errors for you, and separates them to a third branch.
+:x:   High performance - About three times slower than [Fluture][].
 
-### Performance
+:x:   Automatic exception catching - Ramda Fantasy *does* catch exceptions, but
+      it does so even if you don't want it to. This is not a good thing, as
+      documented by [this section on error handling][wiki:errors].
 
-Fluture and Data.Task have significantly better performance than other similar libraries.
+:x:   Automatic caching - Same approach as [Fluture][].
 
-### Continuation Guarding
+[wiki:errors]: https://github.com/fluture-js/Fluture/wiki/Comparison-to-Promises#error-handling
 
-Fluture and Fun-Task ensure that a continuation can only be called once. Calling `reject` or `resolve` after the first call has no effect.
+## [FunTask](https://github.com/rpominov/fun-task)
 
-### Stack safety
+**✔** Cancellation - Same approach as [Fluture][].
 
-Fluture ensures that any transformations, including recursive `chain`, have a constant stack usage. This means that one can `map`, `ap`, `chain`, etc. as much as they'd like over the same structure without causing the `fork` or `cancel` functions to blow the stack.
+:x:   Stack safety - Same approach as [Folktale][].
 
-[4]:  https://github.com/folktale/control.async
-[5]:  http://ramdajs.com/docs/#commute
-[6]:  https://github.com/folktale/data.task/pull/32
+**✔** Continuation guarding - Same approach as [Fluture][].
+
+:x:   Resource management - Same approach as [Ramda Fantasy][].
+
+:x:   Nice errors - Same approach as [Folktale][].
+
+:x:   High performance - About ten times slower than [Fluture][].
+
+**✔** Automatic exception catching - FunTask can catch thrown errors for you,
+      and separates them to a third branch. This allows users to handle bugs
+      gracefully, and separately from expected failures.
+
+:x:   Automatic caching - Same approach as [Fluture][].
