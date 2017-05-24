@@ -15,7 +15,7 @@ Stack safety                    | **✔**       | :x:          | :x:            
 Continuation guarding           | **✔**       | **✔**        | :x:               | **✔**
 Resource management             | **✔**       | **✔**        | :x:               | :x:
 Nice errors                     | **✔**       | :x:          | :x:               | :x:
-High performance                | **✔**       | **✔**        | :x:               | :x:
+High performance                | **✔**       | :x:          | :x:               | :x:
 Automatic exception catching    | :x:         | :x:          | :x:               | **✔**
 Automatic caching               | :x:         | **✔**        | :x:               | :x:
 
