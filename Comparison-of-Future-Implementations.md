@@ -106,7 +106,7 @@ to be called.
 
 #### :x: Stack safety
 
-Folktale Task and Future both use function composition as the basis for
+Folktale's Tasks and Futures use function composition as the basis for
 transformations. Every time you transform the structure, its rejection,
 resolution, and cancellation handlers will have higher stack usage, putting the
 user in potential danger to Stack Overflow Exceptions.
