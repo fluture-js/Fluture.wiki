@@ -71,9 +71,9 @@ TypeError: Future#chain expects the function its given to return a Future.
 #### **✔** High performance
 
 Despite being lazy, supporting cancellation, and performing type-checking,
-Fluture's Futures perform twice as good as native Promises (and about half as
-good as some to the best performing asynchronous libraries, such as [Bluebird][]
-and [Creed][]).
+Fluture's Futures perform roughly twice as well as native Promises (and about
+half as well as some to the best performing asynchronous libraries, such as
+[Bluebird][] and [Creed][]).
 
 #### :x: Automatic exception catching
 
