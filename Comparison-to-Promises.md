@@ -50,7 +50,7 @@ Futures on the other hand are completely stateless by default. Every time you `.
 
 #### Error handling
 
-Promises are [very involved](http://jlongster.com/Stop-Trying-to-Catch-Me) in handling your errors. Errors thrown within continuations given to `.then` are automatically caught and flow into the rejection branch. Ironically, Promises then allow you not to handle these errors by making `handler` optional in `.then(continuation, handler)`.
+Promises are [very](http://robotlolita.me/2013/06/28/promises-considered-harmful.html#31-exception-handling) [involved](http://jlongster.com/Stop-Trying-to-Catch-Me) in handling your errors. Errors thrown within continuations given to `.then` are automatically caught and flow into the rejection branch. Ironically, Promises then allow you not to handle these errors by making `handler` optional in `.then(continuation, handler)`.
 
 Fluture has a different approach: Thrown errors are never caught unless explicitly requested by the developer through functions like [`Future.try()`](https://github.com/Avaq/Fluture#try). The philosophy here is that if an error is *thrown* rather than *passed into the rejection branch*; it must be a developer mistake (aka. *bug*), and the program should crash and restart. A benefit of this behavior is that any errors which end up in the rejection branch of a Future are *solely expected failures*, meaning your program is less likely to enter an invalid state. More on this philosophy is very neatly described by [@rpominov](https://github.com/rpominov)s [document on exceptions](https://github.com/rpominov/fun-task/blob/master/docs/exceptions.md).
 
