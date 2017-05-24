@@ -1,3 +1,21 @@
+## Overview
+
+Feature                         | [Fluture][] | [Folktale][] | [Ramda Fantasy][] | [FunTask][]
+--------------------------------|-------------|--------------|-------------------|-------------
+Cancellation                    | **✔**       | **✔**        | :x:               | **✔**
+Stack safety                    | **✔**       | :x:          | :x:               | :x:
+Continuation guarding           | **✔**       | **✔**        | :x:               | **✔**
+Resource management             | **✔**       | **✔**        | :x:               | :x:
+Nice errors                     | **✔**       | :x:          | :x:               | :x:
+High performance                | **✔**       | **✔**        | :x:               | :x:
+Automatic exception catching    | :x:         | :x:          | :x:               | **✔**
+Automatic caching               | :x:         | **✔**        | :x:               | :x:
+
+[Fluture]: #fluture
+[Folktale]: #folktale
+[Ramda Fantasy]: #ramda-fantasy
+[FunTask]: #funtask
+
 ## [Fluture](https://github.com/fluture-js/Fluture)
 
 I'll first establish a list of things that Fluture does and doesn't do, as a
@@ -60,24 +78,6 @@ in the form of the [async problem][].
 [Bluebird]: http://bluebirdjs.com
 [Creed]: https://github.com/briancavalier/creed
 [async problem]: https://github.com/plaid/async-problem
-
-## Overview
-
-Feature                         | [Fluture][] | [Folktale][] | [Ramda Fantasy][] | [FunTask][]
---------------------------------|-------------|--------------|-------------------|-------------
-Cancellation                    | **✔**       | **✔**        | :x:               | **✔**
-Stack safety                    | **✔**       | :x:          | :x:               | :x:
-Continuation guarding           | **✔**       | **✔**        | :x:               | **✔**
-Resource management             | **✔**       | **✔**        | :x:               | :x:
-Nice errors                     | **✔**       | :x:          | :x:               | :x:
-High performance                | **✔**       | **✔**        | :x:               | :x:
-Automatic exception catching    | :x:         | :x:          | :x:               | **✔**
-Automatic caching               | :x:         | **✔**        | :x:               | :x:
-
-[Fluture]: #fluture
-[Folktale]: #folktale
-[Ramda Fantasy]: #ramda-fantasy
-[FunTask]: #funtask
 
 ## [Folktale](https://origamitower.github.io/folktale/en/folktale.data.task.html)
 
