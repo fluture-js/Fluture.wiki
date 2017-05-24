@@ -8,21 +8,23 @@ a discrepancy, feel free to [report it][issue].
 You may also be interested to see a more practical comparison. This exists
 in the form of the [async problem][].
 
-Feature                         | [Fluture][] | [Folktale][] | [Ramda Fantasy][] | [FunTask][]
---------------------------------|-------------|--------------|-------------------|-------------
-Cancellation                    | **✔**       | **✔**        | :x:               | **✔**
-Stack safety                    | **✔**       | :x:          | :x:               | :x:
-Continuation guarding           | **✔**       | **✔**        | :x:               | **✔**
-Resource management             | **✔**       | **✔**        | :x:               | :x:
-Nice errors                     | **✔**       | :x:          | :x:               | :x:
-High performance                | **✔**       | :x:          | :x:               | :x:
-Automatic exception catching    | :x:         | :x:          | :x:               | **✔**
-Automatic caching               | :x:         | **✔**        | :x:               | :x:
+Feature                         | [Fluture][] | [Folktale][] | [FunTask][] | [Ramda Fantasy][]
+--------------------------------|-------------|--------------|-------------|-------------------
+Cancellation                    | **✔**       | **✔**        | **✔**       | :x:
+Stack safety                    | **✔**       | :x:          | :x:         | :x:
+Continuation guarding           | **✔**       | **✔**        | **✔**       | :x:
+Resource management             | **✔**       | **✔**        | :x:         | :x:
+Nice errors                     | **✔**       | :x:          | :x:         | :x:
+High performance                | **✔**       | :x:          | :x:         | :x:
+Automatic exception catching    | :x:         | :x:          | **✔**       | :x:
+Automatic caching               | :x:         | **✔**        | :x:         | :x:
 
 [Fluture]: #fluture
 [Folktale]: #folktale
 [Ramda Fantasy]: #ramda-fantasy
 [FunTask]: #funtask
+
+
 
 ## [Fluture](https://github.com/fluture-js/Fluture)
 
@@ -78,19 +80,21 @@ and [Creed][]).
 Fluture does not provide a way for exceptions to be automatically caught,
 instead they are allowed to flow into global exception handlers such as Node's
 `process.on('uncaughtException')`.
-      
+
 #### :x: Automatic caching
 
 Futures will re-run their computation every time they are forked, unless the
 Future is cached using [`Future.cache`][cache].
 
-[issue]: https://github.com/fluture-js/Fluture/issues/new 
+[issue]: https://github.com/fluture-js/Fluture/issues/new
 [hook]: https://github.com/fluture-js/Fluture#hook
 [race]: https://github.com/fluture-js/Fluture#race
 [cache]: https://github.com/fluture-js/Fluture#cache
 [Bluebird]: http://bluebirdjs.com
 [Creed]: https://github.com/briancavalier/creed
 [async problem]: https://github.com/plaid/async-problem
+
+
 
 ## [Folktale](https://origamitower.github.io/folktale/en/folktale.data.task.html)
 
@@ -121,10 +125,10 @@ involve implementing the same pattern though, which Fluture has included by defa
 Folktale TaskExecution allows for the registration of cleanup handlers. When a
 Folktale Task is rejected, resolved, or canceled, it runs all the cleanup handlers.
 
-#### :x: Nice errors 
+#### :x: Nice errors
 
 Folktale Tasks fail with weird error messages if the user makes a mistake:
-      
+
 ```js
 data.task.of('world').chain(thing => `Hello ${thing}!`).run()
 ```
@@ -136,20 +140,59 @@ TypeError: transformation(...).run is not a function
 That said, they have plans to move to TypeScript, which should prevent
 some of these mistakes from ever being made.
 
-#### :x: Automatic exception catching 
+#### :x: Automatic exception catching
 
 Same approach as [Fluture][].
 
 #### :x: High performance
 
-Folktale tasks are roughly three times slower than native Promises, and
-roughly six times slower than [Fluture][].
+Folktale tasks are roughly three times as slow as native Promises, and roughly
+six times as slow as [Fluture][].
 
 #### **✔** Automatic caching
 
 When a Folktale task is `run`, the returned TaskExecution automatically caches
 the result for you, so that multiple conversions to Folktale Future or Promise
 yield the same result without having to run the computation again.
+
+
+
+## [FunTask](https://github.com/rpominov/fun-task)
+
+#### **✔** Cancellation
+
+Same approach as [Fluture][].
+
+#### :x: Stack safety
+
+Same approach as [Folktale][].
+
+#### **✔** Continuation guarding
+
+Same approach as [Fluture][].
+
+#### :x: Resource management
+
+FunTask provides no mechanisms for resource disposal.
+
+#### :x: Nice errors
+
+Same approach as [Folktale][].
+
+#### :x: High performance
+
+About ten times as slow as [Fluture][].
+
+#### **✔** Automatic exception catching
+
+FunTask can catch thrown errors for you, and separates them to a third branch.
+This allows users to handle bugs gracefully, and separately from expected failures.
+
+#### :x: Automatic caching
+
+Same approach as [Fluture][].
+
+
 
 ## [Ramda Fantasy](https://github.com/ramda/ramda-fantasy/blob/master/docs/Future.md)
 
@@ -177,7 +220,7 @@ Same approach as [Folktale][].
 
 #### :x: High performance
 
-About three times slower than [Fluture][].
+About three times as slow as [Fluture][].
 
 #### :x: Automatic exception catching
 
@@ -190,38 +233,3 @@ to. This is not a good thing, as documented by
 Same approach as [Fluture][].
 
 [wiki:errors]: https://github.com/fluture-js/Fluture/wiki/Comparison-to-Promises#error-handling
-
-## [FunTask](https://github.com/rpominov/fun-task)
-
-#### **✔** Cancellation
-
-Same approach as [Fluture][].
-
-#### :x: Stack safety
-
-Same approach as [Folktale][].
-
-#### **✔** Continuation guarding
-
-Same approach as [Fluture][].
-
-#### :x: Resource management
-
-Same approach as [Ramda Fantasy][].
-
-#### :x: Nice errors
-
-Same approach as [Folktale][].
-
-#### :x: High performance
-
-About ten times slower than [Fluture][].
-
-#### **✔** Automatic exception catching
-
-FunTask can catch thrown errors for you, and separates them to a third branch.
-This allows users to handle bugs gracefully, and separately from expected failures.
-
-#### :x: Automatic caching
-
-Same approach as [Fluture][].
