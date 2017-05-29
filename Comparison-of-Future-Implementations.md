@@ -216,7 +216,10 @@ Ramda Fantasy provides no mechanisms for resource disposal.
 
 #### :x: Nice errors
 
-Mistakes made by users are not detected, often leading to errors like ` f(...)._fork is not a function`. What's worse, because exceptions are automatically caught it can happen that they end up in the rejection branch, becoming indistinguishable from expected failures.
+Mistakes made by users are not detected, often leading to errors like
+`f(...)._fork is not a function`. What's worse, because exceptions are
+automatically caught it can happen that they end up in the rejection branch,
+becoming indistinguishable from expected failures.
 
 #### :x: High performance
 
@@ -224,12 +227,12 @@ About three times as slow as [Fluture][].
 
 #### :x: Automatic exception catching
 
-Ramda Fantasy *does* catch exceptions, but it does so even if you don't want it
-to. This is not a good thing, as documented by
-[this section on error handling][wiki:errors].
+Ramda Fantasy *does* catch exceptions, but it places the Error objects in the
+rejection branch of the Future. This potentially causes the type of `a` in
+`Future a b` to become a mixed type like `String | Error`, leading to users
+having to write weird polymorphic code. It also causes bugs to become
+indistinguishable from expected failures.
 
 #### :x: Automatic caching
 
 Same approach as [Fluture][].
-
-[wiki:errors]: https://github.com/fluture-js/Fluture/wiki/Comparison-to-Promises#error-handling
