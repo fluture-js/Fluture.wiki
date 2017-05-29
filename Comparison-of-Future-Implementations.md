@@ -216,7 +216,7 @@ Ramda Fantasy provides no mechanisms for resource disposal.
 
 #### :x: Nice errors
 
-Same approach as [Folktale][].
+Mistakes made by users are not detected, often leading to errors like ` f(...)._fork is not a function`. What's worse, because exceptions are automatically caught it can happen that they end up in the rejection branch, becoming indistinguishable from expected failures.
 
 #### :x: High performance
 
