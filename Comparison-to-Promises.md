@@ -1,8 +1,8 @@
-As mentioned in [the readme](https://github.com/Avaq/Fluture/blob/master/README.md), Futures are conceptually very similar to Promises. This wiki page aims to document the differences between the two control structures.
+As mentioned in [the readme](https://github.com/Avaq/Fluture/blob/master/README.md), Futures are conceptually very similar to Promises. They can be thought of as the "algebraic" counterpart to Promises. This wiki page aims to document the differences between the two control structures.
 
 ## A brief history
 
-Futures can be thought of as the "algebraic" counterpart to Promises. When the [Promise/A+ spec](https://promisesaplus.com/) was drafted, [an issue was raised](https://github.com/promises-aplus/promises-spec/issues/94) to make Promises conform to the "monadic interface": A collection of container-related behaviors defined by the mathematical field of category theory. The people behind the Promise specification wanted nothing of it:
+When the [Promise/A+ spec](https://promisesaplus.com/) was drafted, [an issue was raised](https://github.com/promises-aplus/promises-spec/issues/94) to make Promises conform to the "monadic interface": A collection of container-related behaviors defined by the mathematical field of category theory. The people behind the Promise specification wanted nothing of it:
 
 > Yeah this is really not happening. It totally ignores reality in favor of typed-language fantasy land -- [comment](https://github.com/promises-aplus/promises-spec/issues/94#issuecomment-16176966)
 
