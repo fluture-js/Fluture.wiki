@@ -13,12 +13,12 @@ Fluture provides a structure with equal capabilities to Promises but with a mona
 ## Practical differences
 
 ```js
-new Promise((res) => setTimeout(200, res, 'Hello'))
+new Promise((res) => { setTimeout(200, res, 'Hello') })
 .then(x => `${x} world!`)
 .then(x => Promise.fromNode(done => fs.writeFile('hello.txt', x, done)))
 .then(console.log, console.error);
 //vs
-Future((rej, res) => setTimeout(200, res, 'Hello'))
+Future((rej, res) => { setTimeout(200, res, 'Hello') })
 .map(x => `${x} world!`)
 .chain(x => Future.node(done => fs.writeFile('hello.txt', x, done)))
 .fork(console.error, console.log);
