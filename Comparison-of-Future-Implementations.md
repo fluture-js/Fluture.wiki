@@ -16,7 +16,7 @@ Continuation guarding           | **✔**       | **✔**        | **✔**      
 Resource management             | **✔**       | **✔**        | :x:         | :x:
 Nice errors                     | **✔**       | :x:          | :x:         | :x:
 High performance                | **✔**       | :x:          | :x:         | :x:
-Automatic exception catching    | :x:         | :x:          | **✔**       | :x:
+Automatic exception catching    | **✔**       | :x:          | **✔**       | :x:
 Automatic caching               | :x:         | **✔**        | :x:         | :x:
 
 [Fluture]: #fluture
@@ -75,11 +75,10 @@ Fluture's Futures perform roughly twice as well as native Promises (and about
 half as well as some to the best performing asynchronous libraries, such as
 [Bluebird][] and [Creed][]).
 
-#### :x: Automatic exception catching
+#### **✔** Automatic exception catching
 
-Fluture does not provide a way for exceptions to be automatically caught,
-instead they are allowed to flow into global exception handlers such as Node's
-`process.on('uncaughtException')`.
+As of version 9.0.0, Fluture provides `forkCatch` to allow exceptions to be
+handled. The original `fork` function still causes exceptions to be thrown.
 
 #### :x: Automatic caching
 
