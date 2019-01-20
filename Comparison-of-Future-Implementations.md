@@ -95,7 +95,7 @@ Future is cached using [`Future.cache`][cache].
 
 
 
-## [Folktale](https://origamitower.github.io/folktale/en/folktale.data.task.html)
+## [Folktale](https://folktale.origamitower.com/api/v2.3.0/en/folktale.concurrency.task.html)
 
 #### **✔** Cancellation
 
