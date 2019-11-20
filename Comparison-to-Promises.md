@@ -13,15 +13,15 @@ Fluture provides a structure with equal capabilities to Promises but with a mona
 ## Practical differences
 
 ```js
-new Promise((res) => { setTimeout(res, 200, 'Hello') })
-.then(x => `${x} world!`)
-.then(x => Promise.fromNode(done => fs.writeFile('hello.txt', x, done)))
-.then(console.log, console.error);
+new Promise ((res) => { setTimeout (res, 200, 'Hello') })
+.then (x => `${x} world!`)
+.then (x => Promise.fromNode (done => fs.writeFile ('hello.txt', x, done)))
+.then (console.log, console.error);
 //vs
-Future((rej, res) => { setTimeout(res, 200, 'Hello') })
-.map(x => `${x} world!`)
-.chain(x => Future.node(done => fs.writeFile('hello.txt', x, done)))
-.fork(console.error, console.log);
+Future ((rej, res) => { setTimeout (res, 200, 'Hello') })
+|> map (x => `${x} world!`)
+|> chain (x => Future.node (done => fs.writeFile ('hello.txt', x, done)))
+|> fork (console.error) (console.log);
 ```
 
 On the surface Futures are just like Promises, but with the different behaviors of the `.then` method extracted into three distinct functions, each with *a single responsibility*:
@@ -52,6 +52,6 @@ Futures on the other hand are completely stateless by default. Every time you `.
 
 Promises are [very](http://robotlolita.me/2013/06/28/promises-considered-harmful.html#31-exception-handling) [involved](http://jlongster.com/Stop-Trying-to-Catch-Me) in handling your errors. Errors thrown within continuations given to `.then` are automatically caught and flow into the rejection branch. Ironically, Promises then allow you not to handle these errors by making `handler` optional in `.then(continuation, handler)`.
 
-Fluture has a different approach: Thrown errors are never caught unless explicitly requested by the developer through functions like [`Future.try()`](https://github.com/Avaq/Fluture#try). The philosophy here is that if an error is *thrown* rather than *passed into the rejection branch*; it must be a developer mistake (aka. *bug*), and the program should crash and restart. A benefit of this behavior is that any errors which end up in the rejection branch of a Future are *solely expected failures*, meaning your program is less likely to enter an invalid state. More on this philosophy is very neatly described by [@rpominov](https://github.com/rpominov)s [document on exceptions](https://github.com/rpominov/fun-task/blob/master/docs/exceptions.md).
+Fluture has a different approach: Thrown errors are never caught unless explicitly requested by the developer through functions like [`Future.try()`](https://github.com/Avaq/Fluture#try). The philosophy here is that if an error is *thrown* rather than *passed into the rejection branch*; it must be a developer mistake (aka. *bug*), and the program should crash and restart. A benefit of this behaviour is that any errors which end up in the rejection branch of a Future are *solely expected failures*, meaning your program is less likely to enter an invalid state. More on this philosophy is very neatly described by [@rpominov](https://github.com/rpominov)s [document on exceptions](https://github.com/rpominov/fun-task/blob/master/docs/exceptions.md).
 
 Additionally, when a Future rejects the developer would have been *forced* to deal with it: `handler` is **not** optional in `.fork(handler, continuation)`, and as we've seen; the Future doesn't even run if `.fork` wasn't called in the first place.
