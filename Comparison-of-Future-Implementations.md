@@ -1,3 +1,23 @@
+## Outdated
+
+:warning: *This wiki page was useful back when Fluture was created, and there were several implementations out there.* The contents on this page are still true, but not as relevant any more, for the following reasons:
+
+- Ramda Fantasy has been discontinued.
+- Folktale's implementation is diverging.
+- FunTask's author helped integrate its features into Fluture.
+
+The new alternatives to Fluture that have been called into existence differ in fundamental ways, and it doesn't make as much sense to compare them like the table below does. Even Folktale already balances on this line.
+
+Some new alternatives:
+
+- [TaskEither](https://github.com/gcanti/fp-ts/blob/master/docs/modules/TaskEither.ts.md) from the `fp-ts` module.
+- [QIO](https://github.com/tusharmath/qio).
+- [WaveGuide](https://github.com/rzeigler/waveguide).
+- [Effect-TS](https://github.com/Matechs-Garage/effect-ts).
+- [ForgeFX](https://github.com/briancavalier/forgefx).
+
+-------
+
 ## Overview
 
 This is a table of the most popular Future-like libraries and the things they do
